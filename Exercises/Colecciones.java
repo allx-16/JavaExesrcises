@@ -1,6 +1,9 @@
 package Exercises;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.HashMap;
 
@@ -9,7 +12,7 @@ public class Colecciones {
     ArrayList<String> cars ;
     String[] bikes;
     Set<String> bicicles;
-    HashMap<Integer, String> transport;
+    public HashMap<Integer, String> transport;
 
     public Colecciones(){
         this.cars = new ArrayList<String>();
@@ -39,9 +42,28 @@ public class Colecciones {
     }
 
     public HashMap<Integer, String>  obtenerHash(){
-        int length = cars.size() + bikes.length + bicicles.size();// obtener tamaño
-        int count =1;
+        // LinkedHashSet elimina repetidos y conserva el orden de inserción
+        Set<String> unicos = new LinkedHashSet<String>();
+        agregarValidos(unicos, cars);
+        agregarValidos(unicos, Arrays.asList(bikes));
+        agregarValidos(unicos, bicicles);
+
+        this.transport.clear();
+        int count = 1;
+        for (String vehiculo : unicos) {
+            this.transport.put(count, vehiculo);
+            count++;
+        }
         //this.transport.forEach((key, value) -> System.out.println(key + " " + value)); //imprimir para pruebas
         return this.transport;
+    }
+
+    // Agrega solo valores que no sean null, vacíos o con puros espacios
+    private void agregarValidos(Set<String> destino, Collection<String> origen) {
+        for (String valor : origen) {
+            if (valor != null && !valor.trim().isEmpty()) {
+                destino.add(valor);
+            }
+        }
     }
 }
